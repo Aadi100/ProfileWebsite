@@ -1,11 +1,15 @@
+import LazyCanvas from './three/LazyCanvas';
 import React from 'react';
 import { X, CheckCircle2, Cpu, Server, ShieldCheck, ArrowRight, Lock } from 'lucide-react';
+
+const loadArchitecture = () => import('./three/ArchitectureScene');
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
     <div
+      data-lenis-prevent
       style={{
         position: 'fixed',
         top: 0,
@@ -107,6 +111,13 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Architecture Breakdown Table/List */}
+        {project.architecture && (
+          <div className="arch-3d">
+            <LazyCanvas className="arch-3d-slot" load={loadArchitecture} sceneProps={{ architecture: project.architecture }} />
+            <div className="scene-hint">live system architecture · drag to orbit</div>
+          </div>
+        )}
+
         {project.architecture && (
           <div style={{ marginBottom: '2rem', background: 'rgba(0, 0, 0, 0.35)', padding: '1.25rem', borderRadius: '0.75rem', border: '1px solid var(--border-subtle)' }}>
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#06b6d4', marginBottom: '0.75rem', fontFamily: 'var(--font-mono)' }}>

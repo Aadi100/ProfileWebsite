@@ -33,8 +33,8 @@ export const categories = [
 
 export const projects = [
   {
-    id: "clip-studio",
-    title: "Clip Studio — Autonomous YouTube Content Pipeline",
+    id: "video-content-pipeline",
+    title: "Autonomous Short-Form Video Content Pipeline",
     subtitle: "Twitch clips → AI commentary → Shorts & compilations → scheduled YouTube uploads",
     category: "ai-automation",
     featured: true,
@@ -49,13 +49,13 @@ export const projects = [
       "Every account connects its own YouTube channel; uploads stay Unlisted until a human approves them."
     ],
     architecture: {
-      worker: "Python worker + web dashboard on MongoDB (clipstudio database)",
+      worker: "Python worker + web dashboard on MongoDB",
       media: "yt-dlp ingest, FFmpeg cutting/rendering to 9:16 and 16:9",
       ai: "Provider-agnostic LLM layer for commentary, titles and moment finding"
     }
   },
   {
-    id: "llm-toolkit",
+    id: "llm-routing-toolkit",
     title: "Multi-Provider LLM Router & AI Creator Toolkit",
     subtitle: "Zero-dependency Python packages: one call for any LLM, with validated outputs",
     category: "ai-automation",
@@ -77,8 +77,8 @@ export const projects = [
     }
   },
   {
-    id: "lead-radar",
-    title: "Lead Radar — Real-Time Freelance Lead Intelligence",
+    id: "lead-intelligence",
+    title: "Real-Time Lead Intelligence & Scoring Platform",
     subtitle: "n8n scraping + trust scoring + Supabase Realtime dashboard",
     category: "ai-automation",
     featured: false,
@@ -97,8 +97,8 @@ export const projects = [
     }
   },
   {
-    id: "aether-studio",
-    title: "Aether Studio — Self-Hosted AI Image & Video Generation",
+    id: "generative-media-studio",
+    title: "Self-Hosted Generative AI Media Studio",
     subtitle: "ComfyUI / local GPU + BYOK cloud models in one studio",
     category: "ai-automation",
     featured: false,
@@ -117,8 +117,8 @@ export const projects = [
     }
   },
   {
-    id: "isp-cms",
-    title: "ISP Customer Management System",
+    id: "subscriber-billing-platform",
+    title: "Telecom Subscriber & Billing Management Platform",
     subtitle: "Subscriber, billing and network ops platform for internet service providers",
     category: "fullstack",
     featured: false,
@@ -442,9 +442,9 @@ AI Ops:    LLM routing (Gemini/Claude/OpenAI/DeepSeek/Ollama), n8n, ComfyUI, FFm
 3. Industrial Biometric IoT & Access Control Middleware -> C# .NET 4.8 + Terminal OCX + WebSockets
 4. Serial Peripheral Interface & Retail Workflow Engine -> ASP.NET Core + Serial Hardware I/O
 5. Commercial Material Testing & Assay Certification Platform -> PHP & MySQL Role-Based Portal
-6. Clip Studio -> Python + MongoDB + LLMs: Twitch clips to scheduled YouTube uploads
+6. Autonomous Video Content Pipeline -> Python + MongoDB + LLMs: Twitch clips to scheduled YouTube uploads
 7. Multi-Provider LLM Router -> Zero-dependency multi-provider LLM routing with fallback
-8. Lead Radar -> n8n + Supabase Realtime + Next.js
+8. Real-Time Lead Intelligence Platform -> n8n + Supabase Realtime + Next.js
 9. 64-bit RISC-V Pipelined Processor -> Verilog`,
 
   repos: `Professional Links:

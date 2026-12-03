@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { projects, categories } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 import TiltCard from './three/TiltCard';
+import { useScanReveal } from './motion/useMotion';
 import { Search, Layers, ArrowUpRight, Lock, ExternalLink } from 'lucide-react';
 
 export default function Projects() {
@@ -22,6 +23,8 @@ export default function Projects() {
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, searchQuery]);
+
+  useScanReveal('.project-card', [filteredProjects]);
 
   return (
     <section id="projects" className="section">
@@ -137,7 +140,7 @@ export default function Projects() {
             <TiltCard
               key={project.id}
               max={7}
-              className="glass-card"
+              className="glass-card project-card"
               style={{
                 display: 'flex',
                 flexDirection: 'column',

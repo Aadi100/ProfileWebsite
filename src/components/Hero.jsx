@@ -1,9 +1,10 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import TiltCard from './three/TiltCard';
 import { personalInfo } from '../data/portfolioData';
-import { ArrowRight, Github } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const HeroScene = lazy(() => import('./three/HeroScene'));
+const SHAPE_LABELS = ['Systems Core', 'IoT Hardware', 'Biometric Identity', 'Applied AI'];
 
 function supportsWebGL() {
   try {
@@ -29,6 +30,7 @@ export default function Hero() {
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [show3D, setShow3D] = useState(false);
+  const [shapeIndex, setShapeIndex] = useState(0);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -142,15 +144,6 @@ export default function Hero() {
                 <span>Explore Projects</span>
                 <ArrowRight size={18} />
               </a>
-              <a
-                href={personalInfo.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <Github size={18} />
-                <span>GitHub Repositories</span>
-              </a>
               <a href="#contact" className="btn btn-ghost" style={{ border: '1px solid var(--border-subtle)' }}>
                 <span>Get In Touch</span>
               </a>
@@ -167,11 +160,17 @@ export default function Hero() {
           <div className="hero-scene-slot" aria-hidden="true">
             {show3D ? (
               <Suspense fallback={null}>
-                <div className="hero-canvas"><HeroScene /></div>
+                <div className="hero-canvas"><HeroScene onShapeChange={setShapeIndex} /></div>
               </Suspense>
             ) : (
               <div className="hero-canvas" style={{ display: 'grid', placeItems: 'center' }}>
                 <div className="pulse-glow" style={{ width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.35), rgba(6,182,212,0.1) 60%, transparent 70%)' }} />
+              </div>
+            )}
+            {show3D && (
+              <div className="morph-caption" key={shapeIndex}>
+                <span className="morph-dot" />
+                {SHAPE_LABELS[shapeIndex]}
               </div>
             )}
           </div>
