@@ -39,7 +39,7 @@ export const projects = [
     category: "ai-automation",
     featured: true,
     badge: "AI Automation Platform",
-    githubUrl: "https://github.com/Aadi100/Youtube-Automation",
+    confidential: true,
     tags: ["Python", "MongoDB", "yt-dlp", "FFmpeg", "LLM APIs", "YouTube Data API", "Twitch API"],
     description: "A multi-tenant studio that turns live streams and Twitch clips into finished YouTube Shorts and 8–10 minute compilations: AI commentary, royalty-free music, thumbnails and metadata, uploaded to each member's connected channel as Unlisted until approved.",
     highlights: [
@@ -56,23 +56,23 @@ export const projects = [
   },
   {
     id: "llm-toolkit",
-    title: "llm-router & AI Creator Toolkit",
+    title: "Multi-Provider LLM Router & AI Creator Toolkit",
     subtitle: "Zero-dependency Python packages: one call for any LLM, with validated outputs",
     category: "ai-automation",
     featured: true,
     badge: "Open Source Packages",
-    githubUrl: "https://github.com/Aadi100/llm-router",
+    confidential: true,
     tags: ["Python", "Gemini", "Claude", "OpenAI", "DeepSeek", "Ollama", "Zero-Dependency"],
-    description: "A family of standard-library-only Python packages. llm-router gives one call for any text or vision model with automatic fallback; clip-moment-finder and video-title-writer use it to find the best short-clip moments and write YouTube metadata, checking every AI answer against hard rules.",
+    description: "A family of standard-library-only Python packages. A router gives one call for any text or vision model with automatic fallback; companion packages use it to find the best short-clip moments in long videos and write YouTube metadata, checking every AI answer against hard rules.",
     highlights: [
       "Router across Gemini, Claude, OpenAI, DeepSeek, Groq, OpenRouter and local Ollama/vLLM: first provider that works wins.",
       "Keys read only at call time, never stored or leaked into error messages; per-call token and cost logging hooks.",
-      "clip-moment-finder validates AI-proposed moments (bounds, length, overlaps, sentence-snapped) with a rule-based fallback.",
-      "video-title-writer enforces YouTube limits, banned hype words and creator credits in 6 languages."
+      "The moment finder validates AI-proposed moments (bounds, length, overlaps, sentence-snapped) with a rule-based fallback.",
+      "The metadata writer enforces YouTube limits, banned hype words and creator credits in 6 languages."
     ],
     architecture: {
       core: "llm(prompt, *, system, images, json, max_tokens, temperature) -> str — one shared contract",
-      packages: "llm-router · clip-moment-finder · video-title-writer",
+      packages: "LLM router · clip moment finder · video metadata writer",
       resilience: "Provider fallback chain + deterministic rule-based fallbacks when AI fails"
     }
   },
@@ -83,7 +83,7 @@ export const projects = [
     category: "ai-automation",
     featured: false,
     badge: "Automation & Realtime",
-    githubUrl: "https://github.com/Aadi100/Lead-Generator",
+    confidential: true,
     tags: ["Next.js", "TypeScript", "n8n", "Supabase Realtime", "PostgreSQL"],
     description: "A live dashboard of people asking for a website, app or design. n8n workflows pull posts from Reddit, Freelancer.com, Hacker News and We Work Remotely, classify them, extract budget and contact, score trust, and stream them into a Next.js dashboard.",
     highlights: [
@@ -103,7 +103,7 @@ export const projects = [
     category: "ai-automation",
     featured: false,
     badge: "Generative AI",
-    githubUrl: "https://github.com/Aadi100/Ai-Video-Generation",
+    confidential: true,
     tags: ["Next.js 16", "TypeScript", "MongoDB", "ComfyUI", "AES-256-GCM"],
     description: "A self-hosted generation studio that drives local GPUs (ComfyUI, REST GPU servers) and bring-your-own-key cloud APIs (fal.ai, Replicate, Google Imagen/Veo, Runware, OpenAI) with per-user media storage and run history.",
     highlights: [
@@ -123,7 +123,7 @@ export const projects = [
     category: "fullstack",
     featured: false,
     badge: "Live SaaS",
-    githubUrl: "https://github.com/Aadi100/ISP_CMS_FRONTEND",
+    confidential: true,
     liveUrl: "https://isp-cms-frontend-rho.vercel.app",
     tags: ["React", "Supabase", "PL/pgSQL", "Tailwind", "Chart.js", "Google Maps"],
     description: "A full ISP management platform with a React admin frontend and a Supabase backend whose business logic lives in PostgreSQL functions — subscribers, packages, billing, reports, and map-based customer locations.",
@@ -144,7 +144,7 @@ export const projects = [
     category: "systems",
     featured: false,
     badge: "Silicon Logic",
-    githubUrl: "https://github.com/Aadi100/RISCV",
+    confidential: true,
     tags: ["Verilog", "RISC-V", "Computer Architecture", "Testbench"],
     description: "A pipelined RISC-V processor written in Verilog: program counter, instruction memory, control unit, immediate generator, 64-bit register file and ALU, data memory, and a full testbench.",
     highlights: [
@@ -164,8 +164,7 @@ export const projects = [
     category: "fullstack",
     featured: true,
     badge: "Enterprise System",
-    confidential: false,
-    githubUrl: "https://github.com/Aadi100/Ai-AntiCheat-Frontend",
+    confidential: true,
     liveUrl: "https://ai-anti-cheat-frontend.vercel.app",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
     tags: ["React 19", "Vite", "Chart.js", "React Router", "Oxlint"],
@@ -189,8 +188,7 @@ export const projects = [
     category: "mobile-ai",
     featured: true,
     badge: "Distributed Cloud & Mobile",
-    confidential: false,
-    githubUrl: "https://github.com/Aadi100/BookingHubBackend",
+    confidential: true,
     image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
     tags: ["Supabase", "PostgreSQL RLS", "React Native", "Expo", "TensorFlow Lite", "TypeScript", "Zustand"],
     description: "End-to-end multi-tenant facilities management ecosystem featuring an event-driven Supabase backend, append-only financial ledgers, and an Expo/React Native mobile application with on-device face detection biometric check-ins.",
@@ -214,8 +212,7 @@ export const projects = [
     category: "systems",
     featured: true,
     badge: "Hardware & IoT",
-    confidential: false,
-    githubUrl: "https://github.com/Aadi100/EUMiddlewareX",
+    confidential: true,
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
     tags: ["C#", ".NET Framework 4.8", "SQLite", "WebSockets", "AxFP_CLOCKLib", "WinForms"],
     description: "Robust industrial Windows desktop middleware acting as a mission-critical bridge between multi-modal biometric hardware terminals (facial recognition, RFID, fingerprint) and remote enterprise cloud servers.",
@@ -260,8 +257,7 @@ export const projects = [
     category: "fullstack",
     featured: false,
     badge: "Commercial Platform",
-    confidential: false,
-    githubUrl: "https://github.com/Aadi100/MK-Gold-Lab",
+    confidential: true,
     image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1200&q=80",
     tags: ["PHP", "MySQL", "JavaScript", "REST APIs", "Role Auth"],
     description: "Commercial laboratory assay and bullion testing portal allowing assayers to log purity measurements, generate test certificates, track vault items, and manage customer accounts.",
@@ -447,14 +443,13 @@ AI Ops:    LLM routing (Gemini/Claude/OpenAI/DeepSeek/Ollama), n8n, ComfyUI, FFm
 4. Serial Peripheral Interface & Retail Workflow Engine -> ASP.NET Core + Serial Hardware I/O
 5. Commercial Material Testing & Assay Certification Platform -> PHP & MySQL Role-Based Portal
 6. Clip Studio -> Python + MongoDB + LLMs: Twitch clips to scheduled YouTube uploads
-7. llm-router -> Zero-dependency multi-provider LLM routing with fallback
+7. Multi-Provider LLM Router -> Zero-dependency multi-provider LLM routing with fallback
 8. Lead Radar -> n8n + Supabase Realtime + Next.js
 9. 64-bit RISC-V Pipelined Processor -> Verilog`,
 
   repos: `Professional Links:
 • GitHub Profile: https://github.com/Aadi100
-• LinkedIn:       https://www.linkedin.com/in/abdulhadi03/
-• Highlights:     Youtube-Automation, llm-router, Lead-Generator, EUMiddlewareX, RISCV`,
+• LinkedIn:       https://www.linkedin.com/in/abdulhadi03/`,
 
   contact: `Reach out directly:
 • Email:    aabdul.hadikhan10@gmail.com

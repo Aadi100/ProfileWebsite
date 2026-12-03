@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TiltCard from './three/TiltCard';
 import { experienceMilestones, education } from '../data/portfolioData';
 import { Briefcase, GraduationCap, Calendar, MapPin, Award, BookOpen, Layers } from 'lucide-react';
 
@@ -112,7 +113,8 @@ export default function ExperienceTimeline() {
                   />
 
                   {/* Experience Card */}
-                  <div
+                  <TiltCard
+                    max={6}
                     className="glass-card"
                     style={{
                       padding: '1.75rem',
@@ -159,7 +161,7 @@ export default function ExperienceTimeline() {
                         </span>
                       ))}
                     </div>
-                  </div>
+                  </TiltCard>
 
                 </div>
               ))}
@@ -188,7 +190,8 @@ export default function ExperienceTimeline() {
                   />
 
                   {/* Education Card */}
-                  <div
+                  <TiltCard
+                    max={6}
                     className="glass-card"
                     style={{
                       padding: '1.75rem',
@@ -240,7 +243,7 @@ export default function ExperienceTimeline() {
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </TiltCard>
 
                 </div>
               ))}

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { projects, categories } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 import TiltCard from './three/TiltCard';
-import { Github, Search, Layers, ArrowUpRight, Lock, ExternalLink } from 'lucide-react';
+import { Search, Layers, ArrowUpRight, Lock, ExternalLink } from 'lucide-react';
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -271,19 +271,6 @@ export default function Projects() {
                     >
                       <ExternalLink size={15} />
                       <span>Live</span>
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary btn-sm"
-                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
-                      title="GitHub Repository"
-                    >
-                      <Github size={15} />
-                      <span>Source</span>
                     </a>
                   )}
                 </div>

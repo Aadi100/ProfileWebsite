@@ -32,7 +32,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="section" style={{ background: 'linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%)' }}>
+    <section id="about" className="section" style={{ background: 'linear-gradient(180deg, transparent 0%, var(--section-tint) 100%)' }}>
       <div className="container">
         
         {/* Section Header */}

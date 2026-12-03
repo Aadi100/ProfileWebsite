@@ -1,7 +1,10 @@
+import LazyCanvas from './three/LazyCanvas';
 import React, { useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
 import { Mail, Copy, Check, Linkedin, Github, Send, MessageSquare, MapPin, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+const loadGlobe = () => import('./three/ContactGlobe');
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -33,7 +36,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section" style={{ background: 'linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%)' }}>
+    <section id="contact" className="section" style={{ background: 'linear-gradient(180deg, var(--section-tint) 0%, transparent 100%)' }}>
       <div className="container">
         
         {/* Section Header */}
@@ -46,6 +49,12 @@ export default function Contact() {
           <p className="section-subtitle">
             Whether you have an opening for a software engineer, require hardware/biometrics architecture consulting, or want to discuss a full-stack project, my inbox is open.
           </p>
+        </div>
+
+        {/* 3D Globe: Karachi, remote-ready worldwide */}
+        <div className="reveal-3d" style={{ position: 'relative', marginBottom: '2.5rem' }}>
+          <LazyCanvas className="scene-slot globe-slot" load={loadGlobe} />
+          <div className="scene-hint">Karachi, PK · open to remote work worldwide</div>
         </div>
 
         <div

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Github, CheckCircle2, Cpu, Server, ShieldCheck, ArrowRight, Lock } from 'lucide-react';
+import { X, CheckCircle2, Cpu, Server, ShieldCheck, ArrowRight, Lock } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
@@ -152,17 +152,6 @@ export default function ProjectModal({ project, onClose }) {
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <span>Open Live Demo</span>
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <Github size={16} />
-              <span>View Source on GitHub</span>
             </a>
           )}
           <button

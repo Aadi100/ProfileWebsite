@@ -1,4 +1,7 @@
 import TiltCard from './three/TiltCard';
+import LazyCanvas from './three/LazyCanvas';
+
+const loadSphere = () => import('./three/SkillSphere');
 import React, { useState } from 'react';
 import { skillCategories } from '../data/portfolioData';
 import { Cpu, Code, Server, Layout, CheckCircle, Terminal, HardDrive } from 'lucide-react';
@@ -17,7 +20,7 @@ export default function SkillsMatrix() {
   };
 
   return (
-    <section id="skills" className="section" style={{ background: 'var(--bg-secondary)' }}>
+    <section id="skills" className="section" style={{ background: 'var(--section-tint)' }}>
       <div className="container">
         
         {/* Section Header */}
@@ -30,6 +33,16 @@ export default function SkillsMatrix() {
           <p className="section-subtitle">
             Engineered depth across industrial device communication, resilient systems middleware, multi-tenant databases, and modern reactive user interfaces.
           </p>
+        </div>
+
+        {/* 3D Skill Sphere */}
+        <div className="reveal-3d" style={{ position: 'relative', marginBottom: '2rem' }}>
+          <LazyCanvas
+            className="scene-slot sphere-slot"
+            load={loadSphere}
+            sceneProps={{ activeIndex: activeCategoryIndex }}
+          />
+          <div className="scene-hint">drag to rotate · pick a domain below to highlight it</div>
         </div>
 
         {/* Domain Tabs Navigation */}

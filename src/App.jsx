@@ -9,6 +9,9 @@ import InteractiveTerminal from './components/InteractiveTerminal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import useReveal3D from './components/three/useReveal3D';
+import LazyCanvas from './components/three/LazyCanvas';
+
+const loadBackground = () => import('./components/three/BackgroundScene');
 
 export default function App() {
   useReveal3D();
@@ -29,6 +32,7 @@ export default function App() {
 
   return (
     <div className="portfolio-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <LazyCanvas className="bg-scene" load={loadBackground} />
       <div className="grid-floor" aria-hidden="true" />
       <Navbar />
       <main style={{ flex: 1 }}>
