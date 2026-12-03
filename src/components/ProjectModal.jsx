@@ -149,6 +149,11 @@ export default function ProjectModal({ project, onClose }) {
               <span>Proprietary Enterprise System • Architecture case study (Source protected under NDA)</span>
             </div>
           )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <span>Open Live Demo</span>
+            </a>
+          )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}

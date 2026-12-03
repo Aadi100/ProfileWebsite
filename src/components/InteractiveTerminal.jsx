@@ -90,12 +90,12 @@ export default function InteractiveTerminal() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             <TerminalIcon size={14} />
             <span>Interactive Terminal</span>
           </div>
-          <h2 className="section-title">Developer Console</h2>
+          <h2 className="section-title text-3d">Developer Console</h2>
           <p className="section-subtitle">
             Query system specifications, inspect architecture designs, and explore repository architectures via CLI.
           </p>

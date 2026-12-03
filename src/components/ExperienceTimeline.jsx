@@ -10,12 +10,12 @@ export default function ExperienceTimeline() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             {activeTab === 'experience' ? <Briefcase size={14} /> : <GraduationCap size={14} />}
             <span>Career & Academic Journey</span>
           </div>
-          <h2 className="section-title">Experience & Education</h2>
+          <h2 className="section-title text-3d">Experience & Education</h2>
           <p className="section-subtitle">
             A comprehensive track record of enterprise software development, IoT systems engineering, and academic foundations in software engineering.
           </p>

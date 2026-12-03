@@ -1,3 +1,4 @@
+import TiltCard from './three/TiltCard';
 import React, { useState } from 'react';
 import { skillCategories } from '../data/portfolioData';
 import { Cpu, Code, Server, Layout, CheckCircle, Terminal, HardDrive } from 'lucide-react';
@@ -20,12 +21,12 @@ export default function SkillsMatrix() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             <Cpu size={14} />
             <span>Technical Capabilities</span>
           </div>
-          <h2 className="section-title">End-to-End Technology Stack</h2>
+          <h2 className="section-title text-3d">End-to-End Technology Stack</h2>
           <p className="section-subtitle">
             Engineered depth across industrial device communication, resilient systems middleware, multi-tenant databases, and modern reactive user interfaces.
           </p>
@@ -43,7 +44,9 @@ export default function SkillsMatrix() {
           {skillCategories.map((cat, idx) => {
             const isActive = activeCategoryIndex === idx;
             return (
-              <button
+              <TiltCard
+                as="button"
+                max={12}
                 key={idx}
                 onClick={() => setActiveCategoryIndex(idx)}
                 className="glass-card"
@@ -79,7 +82,7 @@ export default function SkillsMatrix() {
                     {cat.skills.length} core technologies
                   </div>
                 </div>
-              </button>
+              </TiltCard>
             );
           })}
         </div>

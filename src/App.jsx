@@ -8,8 +8,10 @@ import ExperienceTimeline from './components/ExperienceTimeline';
 import InteractiveTerminal from './components/InteractiveTerminal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import useReveal3D from './components/three/useReveal3D';
 
 export default function App() {
+  useReveal3D();
   useEffect(() => {
     // Disable automatic browser scroll restoration on refresh or load
     if ('scrollRestoration' in window.history) {
@@ -27,6 +29,7 @@ export default function App() {
 
   return (
     <div className="portfolio-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="grid-floor" aria-hidden="true" />
       <Navbar />
       <main style={{ flex: 1 }}>
         <Hero />

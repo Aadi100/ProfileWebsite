@@ -1,12 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import TiltCard from './three/TiltCard';
 import { personalInfo } from '../data/portfolioData';
-import { Terminal, ArrowRight, Github, ShieldCheck, Cpu, Database, Sparkles, Layers } from 'lucide-react';
+import { ArrowRight, Github } from 'lucide-react';
+
+const HeroScene = lazy(() => import('./three/HeroScene'));
+
+function supportsWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch {
+    return false;
+  }
+}
 
 const roles = [
   "Full-Stack Engineer & Systems Architect",
   "Building Biometric IoT Middleware in C# .NET",
   "Architecting Multi-Tenant Cloud in Supabase",
   "Crafting High-Performance React 19 Platforms",
+  "Shipping Multi-Provider LLM Routers & AI Pipelines",
+  "Automating Video Content with Python & FFmpeg",
   "Developing On-Device Mobile AI with Expo"
 ];
 
@@ -14,6 +28,12 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [show3D, setShow3D] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setShow3D(!reduced && supportsWebGL());
+  }, []);
 
   useEffect(() => {
     const fullRole = roles[roleIndex];
@@ -43,7 +63,7 @@ export default function Hero() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3.5rem', alignItems: 'center' }} className="hero-grid">
           
           {/* Left Column: Hero Content */}
-          <div>
+          <div className="hero-content">
             {/* Status Badge */}
             <div
               style={{
@@ -74,6 +94,7 @@ export default function Hero() {
 
             {/* Name & Title */}
             <h1
+              className="text-3d"
               style={{
                 fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
                 fontWeight: 800,
@@ -112,7 +133,7 @@ export default function Hero() {
                 marginBottom: '2rem'
               }}
             >
-              Specializing in the <strong>Microsoft .NET ecosystem (C#, ASP.NET Core, EF Core)</strong>, <strong>modern React</strong>, and <strong>Applied AI</strong>. Combining full-stack and systems engineering with machine learning integration—from deploying <strong>on-device edge AI models (computer vision &amp; TensorFlow Lite)</strong> and real-time behavioral anomaly detection, to architecting high-reliability IoT middleware and scalable cloud platforms with immutable audit ledgers and strict RBAC.
+              Specializing in the <strong>Microsoft .NET ecosystem (C#, ASP.NET Core, EF Core)</strong>, <strong>modern React</strong>, and <strong>Applied AI</strong>. Combining full-stack and systems engineering with machine learning integration—from deploying <strong>on-device edge AI models (computer vision &amp; TensorFlow Lite)</strong> and real-time behavioral anomaly detection, to <strong>multi-provider LLM routing &amp; AI video automation</strong>, to architecting high-reliability IoT middleware and scalable cloud platforms with immutable audit ledgers and strict RBAC.
             </p>
 
             {/* CTA Action Buttons */}
@@ -142,79 +163,46 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Code Console / Architecture Badge */}
-          <div className="glass-card" style={{ padding: '1.75rem', border: '1px solid rgba(16, 185, 129, 0.25)', position: 'relative' }}>
-            {/* Terminal Window Bar */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '1rem', borderBottom: '1px solid var(--border-subtle)', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', gap: '0.45rem' }}>
-                <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#ef4444' }} />
-                <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#f59e0b' }} />
-                <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#10b981' }} />
+          {/* Right Column: Interactive 3D Scene */}
+          <div className="hero-scene-slot" aria-hidden="true">
+            {show3D ? (
+              <Suspense fallback={null}>
+                <div className="hero-canvas"><HeroScene /></div>
+              </Suspense>
+            ) : (
+              <div className="hero-canvas" style={{ display: 'grid', placeItems: 'center' }}>
+                <div className="pulse-glow" style={{ width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.35), rgba(6,182,212,0.1) 60%, transparent 70%)' }} />
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-dim)' }}>
-                abdulhadi@engineer-station:~
-              </div>
-              <Terminal size={15} color="#10b981" />
-            </div>
-
-            {/* Terminal Code Content */}
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.65 }}>
-              <div style={{ color: 'var(--text-dim)', marginBottom: '0.4rem' }}>// Verified Architecture Snapshot</div>
-              
-              <div style={{ marginBottom: '0.5rem' }}>
-                <span style={{ color: '#10b981' }}>const</span> <span style={{ color: '#38bdf8' }}>engineer</span> = &#123;
-              </div>
-              
-              <div style={{ paddingLeft: '1.25rem' }}>
-                <div>name: <span style={{ color: '#fcd34d' }}>"{personalInfo.name}"</span>,</div>
-                <div>handle: <span style={{ color: '#fcd34d' }}>"Aadi100"</span>,</div>
-                <div>architecture: <span style={{ color: '#fcd34d' }}>"Systems -&gt; Cloud -&gt; Web"</span>,</div>
-                <div>cores: [
-                  <span style={{ color: '#a78bfa' }}>"C# Biometric STA"</span>, 
-                  <span style={{ color: '#a78bfa' }}>"WebSocket Streaming"</span>, 
-                  <span style={{ color: '#a78bfa' }}>"Supabase RLS"</span>, 
-                  <span style={{ color: '#a78bfa' }}>"React 19"</span>
-                ],</div>
-                <div>availability: <span style={{ color: '#10b981' }}>true</span>,</div>
-                <div>activeLocation: <span style={{ color: '#fcd34d' }}>"Karachi, PK"</span></div>
-              </div>
-              
-              <div style={{ marginBottom: '1rem' }}>&#125;;</div>
-
-              <div style={{ padding: '0.85rem', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '0.5rem', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <div style={{ color: '#06b6d4', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                  <ShieldCheck size={16} />
-                  <span>Production Capabilities</span>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  • Biometric Debounce: Zero Duplicate Scans<br />
-                  • Cloud Ledgers: PostgreSQL RLS & Append-Only<br />
-                  • Real-Time Monitoring: Chart.js Telemetry
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Stat Bar at bottom of card */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-subtle)' }}>
-              <div>
-                <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#10b981' }}>10+</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>GitHub Repos</div>
-              </div>
-              <div>
-                <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#06b6d4' }}>Full Stack</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Systems to Cloud</div>
-              </div>
-            </div>
+            )}
           </div>
 
+        </div>
+
+        {/* 3D Stat Cards */}
+        <div className="hero-stats">
+          {personalInfo.stats.map((stat, i) => (
+            <TiltCard key={stat.label} className="glass-card" max={14} style={{ padding: '1.25rem 1.35rem', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
+              <div className="pop-3d" style={{ fontSize: '1.6rem', fontWeight: 800, color: i % 2 ? '#06b6d4' : '#10b981', lineHeight: 1.1 }}>{stat.value}</div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.35rem' }}>{stat.label}</div>
+            </TiltCard>
+          ))}
         </div>
       </div>
 
       <style>{`
         @media (min-width: 960px) {
           .hero-grid {
-            grid-template-columns: 1.15fr 0.85fr !important;
+            grid-template-columns: 1.1fr 0.9fr !important;
           }
+        }
+        .hero-stats {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+          margin-top: 3rem;
+        }
+        @media (min-width: 760px) {
+          .hero-stats { grid-template-columns: repeat(4, 1fr); }
         }
       `}</style>
     </section>

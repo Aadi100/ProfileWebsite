@@ -37,12 +37,12 @@ export default function Contact() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             <Mail size={14} />
             <span>Connect & Collaborate</span>
           </div>
-          <h2 className="section-title">Let's Build Something Great</h2>
+          <h2 className="section-title text-3d">Let's Build Something Great</h2>
           <p className="section-subtitle">
             Whether you have an opening for a software engineer, require hardware/biometrics architecture consulting, or want to discuss a full-stack project, my inbox is open.
           </p>

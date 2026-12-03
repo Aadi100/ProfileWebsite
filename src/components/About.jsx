@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
+import TiltCard from './three/TiltCard';
 import { Cpu, Server, Layers, ShieldCheck, Zap, Globe, HardDrive } from 'lucide-react';
 
 export default function About() {
@@ -35,12 +36,12 @@ export default function About() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             <Zap size={14} />
             <span>Engineering Profile</span>
           </div>
-          <h2 className="section-title">Architected For Scale & Reliability</h2>
+          <h2 className="section-title text-3d">Architected For Scale & Reliability</h2>
           <p className="section-subtitle">
             Bridging the complete modern technology stack — from industrial hardware device communication to high-throughput cloud backends and responsive reactive interfaces.
           </p>
@@ -56,9 +57,10 @@ export default function About() {
           }}
         >
           {pillars.map((pillar, index) => (
-            <div
+            <TiltCard
               key={index}
-              className="glass-card"
+              max={12}
+              className="glass-card reveal-3d"
               style={{
                 padding: '2rem 1.75rem',
                 display: 'flex',
@@ -92,7 +94,7 @@ export default function About() {
                   {pillar.description}
                 </p>
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 

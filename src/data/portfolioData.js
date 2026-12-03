@@ -15,22 +15,148 @@ export const personalInfo = {
     instagram: "https://www.instagram.com/ig_aadi10/"
   },
   stats: [
-    { label: "Public Repositories", value: "10+" },
-    { label: "Core Domains", value: "4+" },
+    { label: "Public Repositories", value: "19" },
+    { label: "Core Domains", value: "5+" },
     { label: "Architecture", value: "Systems to Cloud" },
     { label: "Degree", value: "BE Software Eng." }
   ],
-  bio: `Software Engineer & Systems Architect specializing in the Microsoft .NET ecosystem (C#, ASP.NET Core, EF Core), modern React, and Applied AI. Combines deep full-stack and systems engineering with machine learning integration—from deploying on-device edge AI models (computer vision & TensorFlow Lite) and real-time behavioral anomaly detection, to architecting high-reliability IoT middleware and cloud platforms. Proven track record in designing thread-safe services, immutable audit ledgers, and secure database schemas (SQL Server, PostgreSQL) with strict RBAC. Passionate about leveraging intelligent systems and Clean Architecture to deliver fault-tolerant, scalable enterprise software in Agile environments.`
+  bio: `Software Engineer & Systems Architect specializing in the Microsoft .NET ecosystem (C#, ASP.NET Core, EF Core), modern React, and Applied AI. Combines deep full-stack and systems engineering with machine learning integration—from deploying on-device edge AI models (computer vision & TensorFlow Lite) and real-time behavioral anomaly detection, to multi-provider LLM routing and AI video automation pipelines, to architecting high-reliability IoT middleware and cloud platforms. Proven track record in designing thread-safe services, immutable audit ledgers, and secure database schemas (SQL Server, PostgreSQL) with strict RBAC. Passionate about leveraging intelligent systems and Clean Architecture to deliver fault-tolerant, scalable enterprise software in Agile environments.`
 };
 
 export const categories = [
   { id: "all", label: "All Systems" },
   { id: "fullstack", label: "Full Stack & Cloud" },
   { id: "systems", label: "Systems & IoT" },
-  { id: "mobile-ai", label: "Mobile & AI" }
+  { id: "mobile-ai", label: "Mobile & AI" },
+  { id: "ai-automation", label: "AI & Automation" }
 ];
 
 export const projects = [
+  {
+    id: "clip-studio",
+    title: "Clip Studio — Autonomous YouTube Content Pipeline",
+    subtitle: "Twitch clips → AI commentary → Shorts & compilations → scheduled YouTube uploads",
+    category: "ai-automation",
+    featured: true,
+    badge: "AI Automation Platform",
+    githubUrl: "https://github.com/Aadi100/Youtube-Automation",
+    tags: ["Python", "MongoDB", "yt-dlp", "FFmpeg", "LLM APIs", "YouTube Data API", "Twitch API"],
+    description: "A multi-tenant studio that turns live streams and Twitch clips into finished YouTube Shorts and 8–10 minute compilations: AI commentary, royalty-free music, thumbnails and metadata, uploaded to each member's connected channel as Unlisted until approved.",
+    highlights: [
+      "Live-stream scanner records several streams at once, listens to Twitch chat and measures audio loudness to cut the moments that matter.",
+      "Game-agnostic job engine with auto-rotation, per-game sources, hashtags and thumbnail labels.",
+      "Full web dashboard: create, edit, schedule, find ideas, multi-platform publishing, members, usage and money tracking.",
+      "Every account connects its own YouTube channel; uploads stay Unlisted until a human approves them."
+    ],
+    architecture: {
+      worker: "Python worker + web dashboard on MongoDB (clipstudio database)",
+      media: "yt-dlp ingest, FFmpeg cutting/rendering to 9:16 and 16:9",
+      ai: "Provider-agnostic LLM layer for commentary, titles and moment finding"
+    }
+  },
+  {
+    id: "llm-toolkit",
+    title: "llm-router & AI Creator Toolkit",
+    subtitle: "Zero-dependency Python packages: one call for any LLM, with validated outputs",
+    category: "ai-automation",
+    featured: true,
+    badge: "Open Source Packages",
+    githubUrl: "https://github.com/Aadi100/llm-router",
+    tags: ["Python", "Gemini", "Claude", "OpenAI", "DeepSeek", "Ollama", "Zero-Dependency"],
+    description: "A family of standard-library-only Python packages. llm-router gives one call for any text or vision model with automatic fallback; clip-moment-finder and video-title-writer use it to find the best short-clip moments and write YouTube metadata, checking every AI answer against hard rules.",
+    highlights: [
+      "Router across Gemini, Claude, OpenAI, DeepSeek, Groq, OpenRouter and local Ollama/vLLM: first provider that works wins.",
+      "Keys read only at call time, never stored or leaked into error messages; per-call token and cost logging hooks.",
+      "clip-moment-finder validates AI-proposed moments (bounds, length, overlaps, sentence-snapped) with a rule-based fallback.",
+      "video-title-writer enforces YouTube limits, banned hype words and creator credits in 6 languages."
+    ],
+    architecture: {
+      core: "llm(prompt, *, system, images, json, max_tokens, temperature) -> str — one shared contract",
+      packages: "llm-router · clip-moment-finder · video-title-writer",
+      resilience: "Provider fallback chain + deterministic rule-based fallbacks when AI fails"
+    }
+  },
+  {
+    id: "lead-radar",
+    title: "Lead Radar — Real-Time Freelance Lead Intelligence",
+    subtitle: "n8n scraping + trust scoring + Supabase Realtime dashboard",
+    category: "ai-automation",
+    featured: false,
+    badge: "Automation & Realtime",
+    githubUrl: "https://github.com/Aadi100/Lead-Generator",
+    tags: ["Next.js", "TypeScript", "n8n", "Supabase Realtime", "PostgreSQL"],
+    description: "A live dashboard of people asking for a website, app or design. n8n workflows pull posts from Reddit, Freelancer.com, Hacker News and We Work Remotely, classify them, extract budget and contact, score trust, and stream them into a Next.js dashboard.",
+    highlights: [
+      "n8n pipelines classify posts, extract budgets and contacts, and assign a trust score.",
+      "Supabase PostgreSQL + Realtime pushes new leads to the dashboard instantly.",
+      "Draft replies, website details and per-user settings with Supabase Auth."
+    ],
+    architecture: {
+      ingestion: "n8n workflows → Postgres (Supabase session pooler)",
+      dashboard: "Next.js + Supabase Realtime subscriptions"
+    }
+  },
+  {
+    id: "aether-studio",
+    title: "Aether Studio — Self-Hosted AI Image & Video Generation",
+    subtitle: "ComfyUI / local GPU + BYOK cloud models in one studio",
+    category: "ai-automation",
+    featured: false,
+    badge: "Generative AI",
+    githubUrl: "https://github.com/Aadi100/Ai-Video-Generation",
+    tags: ["Next.js 16", "TypeScript", "MongoDB", "ComfyUI", "AES-256-GCM"],
+    description: "A self-hosted generation studio that drives local GPUs (ComfyUI, REST GPU servers) and bring-your-own-key cloud APIs (fal.ai, Replicate, Google Imagen/Veo, Runware, OpenAI) with per-user media storage and run history.",
+    highlights: [
+      "Provider API keys encrypted at rest with AES-256-GCM.",
+      "ComfyUI txt2img/img2img plus custom API workflow JSON support.",
+      "Per-user local media storage served through authenticated routes."
+    ],
+    architecture: {
+      app: "Next.js 16 App Router, MongoDB persistence with auto-initialized indexes",
+      backends: "ComfyUI, local REST GPU, fal.ai, Replicate, Google, Runware, OpenAI"
+    }
+  },
+  {
+    id: "isp-cms",
+    title: "ISP Customer Management System",
+    subtitle: "Subscriber, billing and network ops platform for internet service providers",
+    category: "fullstack",
+    featured: false,
+    badge: "Live SaaS",
+    githubUrl: "https://github.com/Aadi100/ISP_CMS_FRONTEND",
+    liveUrl: "https://isp-cms-frontend-rho.vercel.app",
+    tags: ["React", "Supabase", "PL/pgSQL", "Tailwind", "Chart.js", "Google Maps"],
+    description: "A full ISP management platform with a React admin frontend and a Supabase backend whose business logic lives in PostgreSQL functions — subscribers, packages, billing, reports, and map-based customer locations.",
+    highlights: [
+      "Business rules implemented as PL/pgSQL functions with documented API reference and scenarios.",
+      "Admin UI with data tables, Excel export, charts and Google Maps clustering.",
+      "Documented backup/restore procedures for production data."
+    ],
+    architecture: {
+      backend: "Supabase PostgreSQL with PL/pgSQL RPCs",
+      frontend: "React + Recoil + Tailwind admin dashboard deployed on Vercel"
+    }
+  },
+  {
+    id: "riscv-pipeline",
+    title: "64-bit RISC-V Pipelined Processor",
+    subtitle: "Verilog implementation of a pipelined RV64 CPU core",
+    category: "systems",
+    featured: false,
+    badge: "Silicon Logic",
+    githubUrl: "https://github.com/Aadi100/RISCV",
+    tags: ["Verilog", "RISC-V", "Computer Architecture", "Testbench"],
+    description: "A pipelined RISC-V processor written in Verilog: program counter, instruction memory, control unit, immediate generator, 64-bit register file and ALU, data memory, and a full testbench.",
+    highlights: [
+      "Modular datapath: PC, instruction parser, control & ALU-control units, immediate data generator.",
+      "64-bit register file and ALU with data memory and muxed writeback.",
+      "Testbench-verified pipeline execution."
+    ],
+    architecture: {
+      datapath: "IF → ID → EX → MEM → WB pipeline stages",
+      verification: "RiscV_Pipeline_Processor_Testbench.v"
+    }
+  },
   {
     id: "telemetry-analytics-engine",
     title: "Real-Time Telemetry & Behavior Analytics Engine",
@@ -38,7 +164,9 @@ export const projects = [
     category: "fullstack",
     featured: true,
     badge: "Enterprise System",
-    confidential: true,
+    confidential: false,
+    githubUrl: "https://github.com/Aadi100/Ai-AntiCheat-Frontend",
+    liveUrl: "https://ai-anti-cheat-frontend.vercel.app",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
     tags: ["React 19", "Vite", "Chart.js", "React Router", "Oxlint"],
     description: "An enterprise-grade telemetry ingestion and visualization platform built to compute real-time statistical metrics, flag anomalous behavioral patterns, inspect violation logs, and render interactive audit graphs with minimal latency.",
@@ -61,7 +189,8 @@ export const projects = [
     category: "mobile-ai",
     featured: true,
     badge: "Distributed Cloud & Mobile",
-    confidential: true,
+    confidential: false,
+    githubUrl: "https://github.com/Aadi100/BookingHubBackend",
     image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
     tags: ["Supabase", "PostgreSQL RLS", "React Native", "Expo", "TensorFlow Lite", "TypeScript", "Zustand"],
     description: "End-to-end multi-tenant facilities management ecosystem featuring an event-driven Supabase backend, append-only financial ledgers, and an Expo/React Native mobile application with on-device face detection biometric check-ins.",
@@ -85,7 +214,8 @@ export const projects = [
     category: "systems",
     featured: true,
     badge: "Hardware & IoT",
-    confidential: true,
+    confidential: false,
+    githubUrl: "https://github.com/Aadi100/EUMiddlewareX",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
     tags: ["C#", ".NET Framework 4.8", "SQLite", "WebSockets", "AxFP_CLOCKLib", "WinForms"],
     description: "Robust industrial Windows desktop middleware acting as a mission-critical bridge between multi-modal biometric hardware terminals (facial recognition, RFID, fingerprint) and remote enterprise cloud servers.",
@@ -130,7 +260,8 @@ export const projects = [
     category: "fullstack",
     featured: false,
     badge: "Commercial Platform",
-    confidential: true,
+    confidential: false,
+    githubUrl: "https://github.com/Aadi100/MK-Gold-Lab",
     image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1200&q=80",
     tags: ["PHP", "MySQL", "JavaScript", "REST APIs", "Role Auth"],
     description: "Commercial laboratory assay and bullion testing portal allowing assayers to log purity measurements, generate test certificates, track vault items, and manage customer accounts.",
@@ -196,7 +327,9 @@ export const skillCategories = [
       { name: "On-Device Neural Inference", level: 88, note: "TensorFlow Lite & computer vision face models" },
       { name: "Thread-Safe Invokers (STA)", level: 92, note: "COM / OCX marshaling and hardware thread safety" },
       { name: "Hardware Debounce Logic", level: 92, note: "Anti-duplication filters & sync prioritization" },
-      { name: "Offline Persistence & Sync", level: 90, note: "SQLite local buffering & auto-healing retries" }
+      { name: "Offline Persistence & Sync", level: 90, note: "SQLite local buffering & auto-healing retries" },
+      { name: "LLM Orchestration & Routing", level: 90, note: "Gemini, Claude, OpenAI, DeepSeek, Ollama with fallback chains" },
+      { name: "Workflow Automation", level: 88, note: "n8n pipelines, FFmpeg/yt-dlp media processing, schedulers" }
     ]
   }
 ];
@@ -304,18 +437,24 @@ Focus: Microsoft .NET Ecosystem (C#, ASP.NET Core, EF Core), Modern React & Appl
 Frontend:  React.js, Next.js, Razor Pages, Windows Forms, Tailwind CSS, Bootstrap
 Backend:   ASP.NET Core / MVC, WebSockets, MQTT, REST APIs, EF Core, JWT
 Databases: SQL Server, PostgreSQL, Supabase, MongoDB, MySQL, Azure
-IoT & AI:  Biometric Device SDKs (Face/RFID/Fingerprint), RS-232 COM, TensorFlow Lite`,
+IoT & AI:  Biometric Device SDKs (Face/RFID/Fingerprint), RS-232 COM, TensorFlow Lite
+AI Ops:    LLM routing (Gemini/Claude/OpenAI/DeepSeek/Ollama), n8n, ComfyUI, FFmpeg, yt-dlp`,
 
   systems: `Enterprise Architecture Showcases:
 1. Real-Time Telemetry & Behavioral Analytics Engine -> React 19 + Chart.js Ingestion
 2. Distributed Multi-Tenant Scheduling & Ledger Ecosystem -> Supabase + Expo + TFLite Face AI
 3. Industrial Biometric IoT & Access Control Middleware -> C# .NET 4.8 + Terminal OCX + WebSockets
 4. Serial Peripheral Interface & Retail Workflow Engine -> ASP.NET Core + Serial Hardware I/O
-5. Commercial Material Testing & Assay Certification Platform -> PHP & MySQL Role-Based Portal`,
+5. Commercial Material Testing & Assay Certification Platform -> PHP & MySQL Role-Based Portal
+6. Clip Studio -> Python + MongoDB + LLMs: Twitch clips to scheduled YouTube uploads
+7. llm-router -> Zero-dependency multi-provider LLM routing with fallback
+8. Lead Radar -> n8n + Supabase Realtime + Next.js
+9. 64-bit RISC-V Pipelined Processor -> Verilog`,
 
   repos: `Professional Links:
 • GitHub Profile: https://github.com/Aadi100
-• LinkedIn:       https://www.linkedin.com/in/abdulhadi03/`,
+• LinkedIn:       https://www.linkedin.com/in/abdulhadi03/
+• Highlights:     Youtube-Automation, llm-router, Lead-Generator, EUMiddlewareX, RISCV`,
 
   contact: `Reach out directly:
 • Email:    aabdul.hadikhan10@gmail.com

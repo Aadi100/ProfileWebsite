@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { projects, categories } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
-import { Github, Search, Layers, Cpu, ArrowUpRight, Code, ShieldCheck, Lock } from 'lucide-react';
+import TiltCard from './three/TiltCard';
+import { Github, Search, Layers, ArrowUpRight, Lock, ExternalLink } from 'lucide-react';
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -27,14 +28,14 @@ export default function Projects() {
       <div className="container">
         
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header reveal-3d">
           <div className="section-tag">
             <Layers size={14} />
             <span>Featured Systems & Repositories</span>
           </div>
-          <h2 className="section-title">Engineered For Performance & Reliability</h2>
+          <h2 className="section-title text-3d">Engineered For Performance & Reliability</h2>
           <p className="section-subtitle">
-            A curated showcase of deployed cloud applications, industrial IoT biometric middleware, mobile neural systems, and 64-bit silicon logic.
+            A curated showcase of deployed cloud applications, AI automation pipelines, industrial IoT biometric middleware, mobile neural systems, and 64-bit silicon logic.
           </p>
         </div>
 
@@ -133,8 +134,9 @@ export default function Projects() {
           }}
         >
           {filteredProjects.map((project) => (
-            <div
+            <TiltCard
               key={project.id}
+              max={7}
               className="glass-card"
               style={{
                 display: 'flex',
@@ -172,7 +174,7 @@ export default function Projects() {
                   >
                     {project.badge}
                   </span>
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>
+                  <h3 className="pop-3d" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>
                     {project.title}
                   </h3>
                 </div>
@@ -258,6 +260,19 @@ export default function Projects() {
                       <span>Enterprise NDA</span>
                     </span>
                   )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
+                      title="Live Demo"
+                    >
+                      <ExternalLink size={15} />
+                      <span>Live</span>
+                    </a>
+                  )}
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
@@ -273,7 +288,7 @@ export default function Projects() {
                   )}
                 </div>
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 
